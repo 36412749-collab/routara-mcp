@@ -28,12 +28,12 @@
     },
     {
       "key": "ROUTARA_MODEL",
-      "value": "alibaba-qwen-turbo",
+      "value": "gpt-4o-mini",
       "type": "string"
     },
     {
       "key": "ROUTARA_ALTERNATE_MODEL",
-      "value": "deepseek-deepseek-v3-2",
+      "value": "deepseek-deepseek-v4-flash",
       "type": "string"
     }
   ],
@@ -60,7 +60,7 @@
       ]
     },
     {
-      "name": "2. First chat response — Qwen",
+      "name": "2. First chat response — GPT-4o mini",
       "request": {
         "method": "POST",
         "header": [

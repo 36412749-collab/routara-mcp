@@ -15,7 +15,7 @@ if (!apiKey) {
 
   try {
     const response = await client.chat.completions.create({
-      model: process.env.ROUTARA_MODEL || 'alibaba-qwen-turbo',
+      model: process.env.ROUTARA_MODEL || 'gpt-4o-mini',
       messages: [{ role: 'user', content: 'Reply with one short migration tip.' }],
       max_tokens: 64,
     });

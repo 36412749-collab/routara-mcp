@@ -8,7 +8,7 @@ For a step-by-step walkthrough, use the [Python guide](https://routara.ai/guides
 
 1. [Create a Routara account and API key](https://routara.ai/developers/openai-migration?utm_source=github&utm_medium=repository&utm_campaign=openai_sdk_quickstart). Google and GitHub sign-in are available. Save the full key when it is shown.
 2. Set `ROUTARA_API_KEY` in your local environment. Keep it out of source code and screenshots.
-3. Start with `alibaba-qwen-turbo`, which is the model used in Routara's first-request guide. Model availability and prices can change; check the [live catalog](https://routara.ai/catalog?utm_source=github&utm_medium=repository&utm_campaign=openai_sdk_quickstart) before using another ID.
+3. Start with `gpt-4o-mini`, which is the model used in Routara's first-request guide. Model availability and prices can change; check the [live catalog](https://routara.ai/catalog?utm_source=github&utm_medium=repository&utm_campaign=openai_sdk_quickstart) before using another ID.
 
 An account may need email verification, eligible trial credit, or wallet funds before a billable request can succeed. The example prints the real HTTP status if it fails.
 
