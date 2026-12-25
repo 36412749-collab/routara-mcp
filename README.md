@@ -1,4 +1,6 @@
 # Routara MCP Server
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-36412749-collab-routara-mcp-df89dc61/badge.svg)](https://www.tensorblock.co/mcp/servers/github-36412749-collab-routara-mcp-df89dc61)
+
 
 [![npm version](https://img.shields.io/npm/v/routara-mcp.svg)](https://www.npmjs.com/package/routara-mcp)
 [![MCP Registry](https://img.shields.io/badge/MCP%20Registry-listed-blue)](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.36412749-collab%2Froutara-mcp)
