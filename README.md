@@ -9,6 +9,7 @@ Official [Model Context Protocol](https://modelcontextprotocol.io) server for [R
 - Website and setup guide: https://routara.ai/mcp?utm_source=github&utm_medium=repository&utm_campaign=mcp_quickstart
 - OpenAI-compatible API: https://api.routara.ai/v1
 - Create an API key: https://routara.ai/auth?mode=register&returnTo=%2Fapp&utm_source=github&utm_medium=repository&utm_campaign=mcp_quickstart
+- Test Cline and check a key before generation: [English](examples/cline/README.md) / [Chinese](examples/cline/README.zh-CN.md) / [install settings](llms-install.md)
 - Run a first OpenAI SDK request: [Python and Node.js quickstart](examples/openai-sdk-migration/README.md)
 - Try the API in Postman: [importable first-request collection](examples/postman/README.md)
 
@@ -42,8 +43,8 @@ Or install the one-click `routara-mcp.mcpb` bundle from the latest GitHub releas
 
 | Tool | Description |
 |---|---|
-| `routara_list_models` | Search and paginate the live model catalog |
-| `routara_chat` | Single-turn or multi-turn chat, including tool calls |
+| `routara_list_models` | List model IDs (npm 1.0.2 returns up to 200, with a `truncated` flag) |
+| `routara_chat` | Send a chat request (npm 1.0.2 accepts a single `message`) |
 | `routara_generate_image` | Text-to-image and reference-image generation |
 | `routara_generate_video` | Text-to-video and image-to-video submission |
 | `routara_get_video_status` | Poll an asynchronous video task |

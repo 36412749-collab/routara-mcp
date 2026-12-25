@@ -1,0 +1,15 @@
+{
+  "name": "routara-cline-check",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node check.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "routara-mcp": "1.0.2"
+  }
+}
