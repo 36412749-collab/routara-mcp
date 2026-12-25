@@ -15,7 +15,7 @@ if (!apiKey) {
 
   try {
     const response = await client.chat.completions.create({
-      model: process.env.ROUTARA_MODEL || 'gpt-4o-mini',
+      model: process.env.ROUTARA_MODEL || 'routara/smart-route',
       messages: [{ role: 'user', content: 'Reply with one short migration tip.' }],
       max_tokens: 64,
     });
@@ -25,7 +25,7 @@ if (!apiKey) {
     console.log(response.choices[0]?.message?.content || '(no text content)');
   } catch (error) {
     if (error instanceof OpenAI.APIError) {
-      console.error(`HTTP ${error.status}; request_id=${error.request_id || 'unavailable'}; ${error.message}`);
+      console.error(`HTTP ${error.status}; request_id=${error.request_id || 'unavailable'}`);
     } else {
       console.error(error instanceof Error ? error.message : 'Request failed');
     }

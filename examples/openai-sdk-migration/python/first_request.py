@@ -20,7 +20,7 @@ def main() -> int:
     )
     try:
         response = client.chat.completions.create(
-            model=os.environ.get("ROUTARA_MODEL", "gpt-4o-mini"),
+            model=os.environ.get("ROUTARA_MODEL", "routara/smart-route"),
             messages=[{"role": "user", "content": "Reply with one short migration tip."}],
             max_tokens=64,
         )

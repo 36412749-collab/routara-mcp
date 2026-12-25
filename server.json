@@ -19,7 +19,7 @@
       "environmentVariables": [
         {
           "name": "ROUTARA_API_KEY",
-          "description": "Routara API key (sk-or-v1-...) from https://routara.ai/#auth",
+          "description": "Routara API key (sk-or-v1-...) from https://routara.ai/auth?mode=register",
           "isRequired": true,
           "format": "string",
           "isSecret": true

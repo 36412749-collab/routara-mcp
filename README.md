@@ -14,7 +14,23 @@ Official [Model Context Protocol](https://modelcontextprotocol.io) server for [R
 
 Practical walkthroughs: [Python SDK](https://routara.ai/guides/openai-python?utm_source=github&utm_medium=repository&utm_campaign=developer_guides) · [Node.js SDK](https://routara.ai/guides/openai-node?utm_source=github&utm_medium=repository&utm_campaign=developer_guides) · [Cursor MCP](https://routara.ai/guides/mcp-cursor?utm_source=github&utm_medium=repository&utm_campaign=developer_guides) · [Claude Desktop MCP](https://routara.ai/guides/mcp-claude-desktop?utm_source=github&utm_medium=repository&utm_campaign=developer_guides)
 
+## Compare gateway behavior
+
+Start with [an offline cost worksheet](examples/gateway-check/README.md) or [open it in Google Colab](https://colab.research.google.com/github/36412749-collab/routara-mcp/blob/main/examples/gateway-check/gateway-check.ipynb). Compare cost per accepted answer and test a sample client policy for 429, 503, bad credentials and empty text. The worksheet needs no API key or network access.
+
+[Compare Routara, OpenRouter, LiteLLM and Portkey](https://routara.ai/guides/compare-llm-gateways?utm_source=github&utm_medium=repository&utm_campaign=gateway_check) before choosing a fallback policy.
+
+For a real text call, use `https://api.routara.ai/v1` and `routara/smart-route` for automatic model selection, or choose a specific ID from the catalog. A call can consume credit. Check the returned model and account activity. SDK examples use `ROUTARA_API_KEY` and never require a provider key.
+
+## Inspect before installing
+
+[![Routara MCP server on Glama](https://glama.ai/mcp/servers/36412749-collab/routara-mcp/badges/score.svg)](https://glama.ai/mcp/servers/36412749-collab/routara-mcp)
+
+[Browse the five tool schemas and quality score on Glama](https://glama.ai/mcp/servers/36412749-collab/routara-mcp). You can also try the [MCP Inspector](https://glama.ai/mcp/inspector). Keep credentials on your machine. The published npm version, GitHub release and development branch can differ. Use the npm badge for the CLI release.
+
 ## Install
+
+Check [availability and terms](https://routara.ai/compliance) before making a request. If a call returns `403 jurisdiction_blocked`, service is unavailable in that region. Stop the workflow. Changing the model or adding credit cannot resolve that response.
 
 ```bash
 npx -y routara-mcp
@@ -72,7 +88,7 @@ After adding the config, restart your MCP client and ask it to list Routara mode
 
 The process can start and complete the MCP handshake without an API key. A key is resolved only when a Routara tool is invoked, which lets directories validate the server safely.
 
-## Reliability and compatibility
+## Reliability and compatibility on the development branch
 
 - Requests time out instead of hanging indefinitely.
 - Transient network errors, HTTP 429, and HTTP 5xx responses are retried with bounded backoff.
@@ -99,15 +115,13 @@ ROUTARA_API_KEY=sk-or-v1-... npm run test:live
 ## Directory listings
 
 - [npm](https://www.npmjs.com/package/routara-mcp)
-- [Official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers/io.github.36412749-collab%2Froutara-mcp/versions)
+- [Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=routara)
 - [Glama](https://glama.ai/mcp/servers/36412749-collab/routara-mcp)
-- [mcp.so](https://mcp.so/server/routara-llm-gateway/36412749-collab)
-- [Smithery](https://smithery.ai/servers/nbjack9897/routara-mcp)
-- [PulseMCP](https://www.pulsemcp.com/servers/routara)
+- [mcp.so](https://mcp.so/servers/routara-mcp)
 
 ## Security
 
-Do not commit API keys. If a key is exposed, revoke it in the Routara dashboard immediately. Please report security issues privately to support@routara.ai.
+Do not commit API keys. If a key is exposed, revoke it in the Routara dashboard immediately. Please report security issues privately to nbjack9897@gmail.com.
 
 ## License
 

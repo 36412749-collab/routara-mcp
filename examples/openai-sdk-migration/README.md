@@ -8,7 +8,7 @@ For a step-by-step walkthrough, use the [Python guide](https://routara.ai/guides
 
 1. [Create a Routara account and API key](https://routara.ai/developers/openai-migration?utm_source=github&utm_medium=repository&utm_campaign=openai_sdk_quickstart). Google and GitHub sign-in are available. Save the full key when it is shown.
 2. Set `ROUTARA_API_KEY` in your local environment. Keep it out of source code and screenshots.
-3. Start with `gpt-4o-mini`, which is the model used in Routara's first-request guide. Model availability and prices can change; check the [live catalog](https://routara.ai/catalog?utm_source=github&utm_medium=repository&utm_campaign=openai_sdk_quickstart) before using another ID.
+3. Start with `routara/smart-route` for automatic selection of an eligible text model. Check the served model in the response. Model availability and prices can change; check the [live catalog](https://routara.ai/catalog?utm_source=github&utm_medium=repository&utm_campaign=openai_sdk_quickstart) before using another ID.
 
 An account may need email verification, eligible trial credit, or wallet funds before a billable request can succeed. The example prints the real HTTP status if it fails.
 
@@ -40,7 +40,8 @@ Set `ROUTARA_MODEL` to an ID from the live catalog, then rerun the example. Chec
 | Status | Check |
 |---|---|
 | 401 | Confirm that the key is complete and active. A masked key from the dashboard cannot be used as a secret. |
-| 403 | Check account verification, model access, trial eligibility, and balance. |
+| 402 | Check credit and eligibility before trying again. |
+| 403 | If the code is `jurisdiction_blocked`, stop. Service is unavailable in this region. For other codes, check permissions and account eligibility. |
 | 429 | Wait for the retry window before sending another request. |
 | 5xx | Record the request ID and retry later; avoid an unbounded retry loop. |
 

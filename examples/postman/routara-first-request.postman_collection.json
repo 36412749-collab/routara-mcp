@@ -28,7 +28,7 @@
     },
     {
       "key": "ROUTARA_MODEL",
-      "value": "gpt-4o-mini",
+      "value": "routara/smart-route",
       "type": "string"
     },
     {
@@ -60,7 +60,7 @@
       ]
     },
     {
-      "name": "2. First chat response — GPT-4o mini",
+      "name": "2. First chat response — Smart Route",
       "request": {
         "method": "POST",
         "header": [

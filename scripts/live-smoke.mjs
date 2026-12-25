@@ -19,11 +19,13 @@ console.log('count:', models.data?.length ?? 0, 'sample:', models.data?.slice(0,
 
 console.log('=== chat ===');
 const chat = await client.chat({
-  model: 'alibaba-qwen-turbo',
+  model: process.env.ROUTARA_MODEL?.trim() || 'routara/smart-route',
   messages: [{ role: 'user', content: 'Say hi in one word' }],
-  max_tokens: 8,
+  max_tokens: 32,
 });
 const content = chat.choices?.[0]?.message?.content;
+if (typeof content !== 'string' || !content.trim()) throw new Error('No text in the test response');
+console.log('served model:', chat.model);
 console.log('reply:', content);
 
 console.log('=== invalid key check (separate client) ===');

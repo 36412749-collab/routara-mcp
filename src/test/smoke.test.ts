@@ -40,12 +40,12 @@ test('RoutaraClient chat against live API when ROUTARA_API_KEY set', async (t) =
   }
   const client = new RoutaraClient({ apiKey: key });
   const data = await client.chat({
-    model: 'alibaba-qwen-turbo',
+    model: process.env.ROUTARA_MODEL?.trim() || 'routara/smart-route',
     messages: [{ role: 'user', content: 'Reply with exactly: pong' }],
-    max_tokens: 8,
+    max_tokens: 32,
   });
   const content = (data.choices as Array<{ message?: { content?: string } }>)?.[0]?.message?.content ?? '';
-  assert.ok(String(content).length > 0);
+  assert.ok(String(content).trim().length > 0);
 });
 
 test('invalid API key returns 401', async () => {
