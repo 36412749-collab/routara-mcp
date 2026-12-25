@@ -132,7 +132,7 @@ export class RoutaraClient {
 export function resolveApiKey() {
     const key = process.env.ROUTARA_API_KEY?.trim();
     if (!key) {
-        throw new Error('ROUTARA_API_KEY is required. Get your key at https://routara.ai/#auth');
+        throw new Error('ROUTARA_API_KEY is required. Get your key at https://routara.ai/auth?mode=register');
     }
     return key;
 }

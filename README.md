@@ -118,6 +118,9 @@ ROUTARA_API_KEY=sk-or-v1-... npm run test:live
 - [Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=routara)
 - [Glama](https://glama.ai/mcp/servers/36412749-collab/routara-mcp)
 - [mcp.so](https://mcp.so/servers/routara-mcp)
+- [PulseMCP](https://www.pulsemcp.com/servers/routara)
+
+For model availability, use `routara_list_models` or the [live catalog](https://routara.ai/catalog?utm_source=github&utm_medium=repository&utm_campaign=mcp_quickstart). Directory descriptions can be older than the current catalog.
 
 ## Security
 

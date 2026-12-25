@@ -9,7 +9,7 @@ startCommand:
       ROUTARA_API_KEY:
         type: string
         title: Routara API key
-        description: API key from https://routara.ai/#auth
+        description: API key from https://routara.ai/auth?mode=register
       ROUTARA_API_BASE:
         type: string
         title: API base URL
