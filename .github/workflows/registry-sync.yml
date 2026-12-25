@@ -1,0 +1,34 @@
+name: Sync the published npm package to MCP Registry
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  sync:
+    if: github.repository == '36412749-collab/routara-mcp' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Verify the npm publication and registry namespace
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsS --retry 2 https://registry.npmjs.org/routara-mcp/latest -o manifest.json
+          jq -e '.name=="routara-mcp" and .version=="1.0.2" and .mcpName=="io.github.36412749-collab/routara-mcp" and .gitHead=="e1504b5d9a4aa444cff8af814c6263f6ee7ca447"' manifest.json >/dev/null
+          curl -fsS --retry 2 'https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.36412749-collab%2Froutara-mcp' -o registry.json
+          jq -e '[.servers[].server|select(.name=="io.github.36412749-collab/routara-mcp")|.version]==["1.0.1"]' registry.json >/dev/null
+          curl -fsS --retry 2 "https://raw.githubusercontent.com/36412749-collab/routara-mcp/$GITHUB_SHA/registry/npm-1.0.2.json" -o server.json
+          jq -e '.name=="io.github.36412749-collab/routara-mcp" and .version=="1.0.2" and .packages[0].identifier=="routara-mcp" and .packages[0].version=="1.0.2"' server.json >/dev/null
+      - name: Verify publisher and sync only the existing release
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 2 https://github.com/modelcontextprotocol/registry/releases/download/v1.8.42/mcp-publisher_linux_amd64.tar.gz -o publisher.tgz
+          echo 'f4d61a0bff64fb829bb9be5baaa09e9d1fa3f63ada3f25d2017ce3a4109ba694  publisher.tgz' | sha256sum -c -
+          tar -xzf publisher.tgz mcp-publisher
+          ./mcp-publisher validate
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish

@@ -1,0 +1,38 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.36412749-collab/routara-mcp",
+  "title": "Routara LLM Gateway",
+  "description": "Routara chat, image and video tools for the OpenAI-compatible API at https://api.routara.ai/v1.",
+  "repository": {
+    "url": "https://github.com/36412749-collab/routara-mcp",
+    "source": "github"
+  },
+  "version": "1.0.2",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "routara-mcp",
+      "version": "1.0.2",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "ROUTARA_API_KEY",
+          "description": "Routara API key. Create one at https://routara.ai/auth?mode=register then store it in your client secret settings.",
+          "isRequired": true,
+          "format": "string",
+          "isSecret": true
+        },
+        {
+          "name": "ROUTARA_API_BASE",
+          "description": "Optional API base URL (default https://api.routara.ai/v1)",
+          "isRequired": false,
+          "format": "string",
+          "isSecret": false
+        }
+      ]
+    }
+  ],
+  "websiteUrl": "https://routara.ai/mcp?utm_source=mcp_registry&utm_medium=directory&utm_campaign=gateway_check"
+}
