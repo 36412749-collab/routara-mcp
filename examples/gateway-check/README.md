@@ -19,3 +19,7 @@ python examples/gateway-check/compare.py
 [Routara, OpenRouter, LiteLLM and Portkey routing controls](https://routara.ai/guides/compare-llm-gateways?utm_source=github&utm_medium=example&utm_campaign=gateway_check) · [Token cost worked example](https://routara.ai/guides/model-cost-check?utm_source=github&utm_medium=example&utm_campaign=gateway_check)
 
 For an optional **billable** test, use the [Python or Node.js example](../openai-sdk-migration/README.md) locally. The Routara SDK base URL is `https://api.routara.ai/v1`. The default route is `routara/smart-route`. Use a specific catalog ID when an evaluation must keep the model fixed. Never add API keys, private prompts or customer records to a shared notebook.
+
+## Who answered after a failure?
+
+If a benchmark allows fallback, keep answers from a different model separate from the primary's results. A 200 alone cannot identify the model. The [cross-model fallback lab](https://github.com/36412749-collab/routara-openai-failover/tree/v1.0.0) checks the requested model, routed model, response body and text together. It includes a 503 example and runs offline after dependency installation.
