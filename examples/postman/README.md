@@ -10,3 +10,11 @@ If you prefer code, follow the [Python](https://routara.ai/guides/openai-python?
 4. If you want to compare another model, send **Switch model — DeepSeek**. Each chat request consumes eligible trial credit or wallet funds. Check the [live catalog](https://routara.ai/catalog?utm_source=github&utm_medium=repository&utm_campaign=postman_quickstart) for current availability and pricing.
 
 Smart Route selects an eligible text model. The optional second ID is an example. Confirm model access and pricing in the catalog first. A 401 means the key needs checking; a 402 means eligible trial credit or wallet funds are needed; a 403 may mean account, model access, or regional restrictions; a 429 means wait before retrying. The collection never stores a sample response or an API token.
+
+## Does a failed tool call cost anything?
+
+The Postman examples above show a first chat request and a manual model change. For a separate test of automatic failover, we kept the model ID fixed and required a tool to include a field while allowing zero properties. That constraint deliberately makes a valid result impossible.
+
+In [six live requests using JSON and streaming](https://routara.ai/guides/openai-sdk-provider-failover#tool-retries), two routes per request returned HTTP 200 with arguments that failed validation. The gateway returned 503 before sending any model output. We saw no balance change and no new settlement for those six requests. Each of six valid controls produced one settlement. These observations cover the tested cases only.
+
+[Inspect the anonymized attempts and run the offline verifier](https://36412749-collab.github.io/routara-openai-failover/tool-failover/#route-attempts) without a key or an API call. The example in which the second route succeeds after invalid arguments uses simulated upstreams.
