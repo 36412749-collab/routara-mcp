@@ -21,6 +21,12 @@ Start with [an offline cost worksheet](examples/gateway-check/README.md) or [ope
 
 [Compare Routara, OpenRouter, LiteLLM and Portkey](https://routara.ai/guides/compare-llm-gateways?utm_source=github&utm_medium=repository&utm_campaign=gateway_check) before choosing a fallback policy.
 
+### Can Routara switch providers without changing the model?
+
+For non-streaming text requests to the hosted API, use an exact model ID and omit `X-Fallback-Models`. If the first route fails before output, Routara can try an eligible provider serving that same model. Without a backup, the request can fail. Smart Route allows model selection. The MCP client cannot prove that a provider changed from the returned model name alone.
+
+[See three operator-observed switches and their limits](https://routara.ai/guides/openai-sdk-provider-failover#provider-trace). To check billing separately, read the [tool-call test](https://routara.ai/guides/openai-sdk-provider-failover#tool-arguments) and the [pinned records and checker](https://github.com/36412749-collab/routara-openai-failover/tree/665948ec82ee6eab9b4d9756fcfdba61817e0b4d/tool-failover). Our controlled replay used simulated upstreams. In a separate 14-request live API test, eight rejected cases added no charge and six valid calls settled once each. No MCP tool was executed during those tests.
+
 For a real text call, use `https://api.routara.ai/v1` and `routara/smart-route` for automatic model selection, or choose a specific ID from the catalog. A call can consume credit. Check the returned model and account activity. SDK examples use `ROUTARA_API_KEY` and never require a provider key.
 
 ## Inspect before installing
