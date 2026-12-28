@@ -29,6 +29,14 @@ For non-streaming text requests to the hosted API, use an exact model ID and omi
 
 For a real text call, use `https://api.routara.ai/v1` and `routara/smart-route` for automatic model selection, or choose a specific ID from the catalog. A call can consume credit. Check the returned model and account activity. SDK examples use `ROUTARA_API_KEY` and never require a provider key.
 
+### What happens if HTTP 200 contains invalid tool arguments?
+
+In a [live API test with Claude Sonnet 4.6](https://routara.ai/guides/openai-sdk-provider-failover#invalid-tool-arguments), we sent one non-streaming request with client retries disabled. On [request 5](https://github.com/36412749-collab/routara-openai-failover/blob/31928cab77e8eb824c7cf4144b786f9babc7c58c/tool-failover/reviewer-explicit.json#L141-L172), the first route returned HTTP 200 but the arguments violated the original JSON Schema. Before delivery the gateway tried a second route for the same model. The arguments passed and one charge of $0.00104265 posted.
+
+Requests 2 and 8 used the same body. Both routes failed validation each time. The client received HTTP 503 and neither request accrued a charge. The weather tool was never executed. These are Routara's own API observations. They do not establish an MCP client's retry behavior or a production success rate.
+
+[Review all nine outcomes and reproduce the check](https://github.com/36412749-collab/routara-openai-failover/blob/31928cab77e8eb824c7cf4144b786f9babc7c58c/tool-failover/INDEPENDENT_CHECK.md) · [Browse the developer guides](https://routara.ai/guides)
+
 ## Inspect before installing
 
 [![Routara MCP server on Glama](https://glama.ai/mcp/servers/36412749-collab/routara-mcp/badges/score.svg)](https://glama.ai/mcp/servers/36412749-collab/routara-mcp)
