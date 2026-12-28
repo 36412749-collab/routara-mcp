@@ -57,13 +57,15 @@ Supports text-to-video and image-to-video. Save the returned id or task_id and p
 const TOOL_VIDEO_STATUS = `Poll a Routara video-generation job.
 
 Pass the model when the upstream provider requires model-specific status routing.`;
-const jsonObject = z.record(z.unknown());
+const jsonObject = z.record(z.string(), z.unknown());
 const chatMessage = z.object({
     role: z.enum(['system', 'developer', 'user', 'assistant', 'tool']),
-    content: z.union([z.string(), z.array(jsonObject)]),
+    content: z.union([z.string(), z.array(jsonObject), z.null()]),
     name: z.string().optional(),
     tool_call_id: z.string().optional(),
     tool_calls: z.array(jsonObject).optional(),
+}).refine(m => m.content !== null || (m.role === 'assistant' && Boolean(m.tool_calls?.length)), {
+    message: 'Null content requires an assistant message with tool_calls',
 });
 export function createRoutaraMcpServer(options = {}) {
     const server = new McpServer({ name: 'routara-mcp', version: PKG_VERSION });

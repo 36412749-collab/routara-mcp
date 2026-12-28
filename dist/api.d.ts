@@ -6,7 +6,7 @@ export type RoutaraClientOptions = {
 };
 export type ChatMessage = {
     role: 'system' | 'developer' | 'user' | 'assistant' | 'tool';
-    content: string | Array<Record<string, unknown>>;
+    content: string | Array<Record<string, unknown>> | null;
     name?: string;
     tool_call_id?: string;
     tool_calls?: Array<Record<string, unknown>>;

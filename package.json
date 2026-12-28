@@ -1,7 +1,7 @@
 {
   "name": "routara-mcp",
   "version": "1.1.2",
-  "description": "MCP server for Routara — OpenAI-compatible LLM, image & video APIs at api.routara.ai",
+  "description": "Official MCP server for the Routara LLM gateway. Use OpenAI-compatible chat with function tools, list models and generate images or video over stdio.",
   "mcpName": "io.github.36412749-collab/routara-mcp",
   "type": "module",
   "main": "./dist/index.js",
@@ -27,7 +27,7 @@
     "LICENSE"
   ],
   "scripts": {
-    "build": "node ../../node_modules/typescript/bin/tsc || node ./node_modules/typescript/bin/tsc",
+    "build": "tsc",
     "build:mcpb": "npm run build && node scripts/build-mcpb.mjs",
     "verify:release": "node scripts/verify-release.mjs",
     "prepublishOnly": "npm run build",
@@ -45,24 +45,29 @@
     "cursor",
     "claude",
     "image-generation",
-    "video-generation"
+    "video-generation",
+    "llm-gateway",
+    "openai-compatible",
+    "tool-calling",
+    "function-calling",
+    "mcp-server"
   ],
-  "author": "Routara <support@routara.ai>",
+  "author": "Routara",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/36412749-collab/routara-mcp.git"
+    "url": "git+https://github.com/36412749-collab/routara-mcp.git"
   },
-  "homepage": "https://routara.ai",
+  "homepage": "https://routara.ai/mcp",
   "bugs": {
-    "url": "https://routara.ai/#docs"
+    "url": "https://github.com/36412749-collab/routara-mcp/issues"
   },
   "engines": {
     "node": ">=18"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.29.0",
-    "zod": "^3.24.2"
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@types/node": "^22.14.0",

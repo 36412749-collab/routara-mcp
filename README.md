@@ -1,4 +1,4 @@
-# Routara MCP Server
+# Routara MCP server for the Routara LLM gateway
 
 [![npm version](https://img.shields.io/npm/v/routara-mcp.svg)](https://www.npmjs.com/package/routara-mcp)
 [![MCP Registry](https://img.shields.io/badge/MCP%20Registry-listed-blue)](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.36412749-collab%2Froutara-mcp)
@@ -9,15 +9,36 @@ Official [Model Context Protocol](https://modelcontextprotocol.io) server for [R
 - Website and setup guide: https://routara.ai/mcp?utm_source=github&utm_medium=repository&utm_campaign=mcp_quickstart
 - OpenAI-compatible API: https://api.routara.ai/v1
 - Create an API key: https://routara.ai/auth?mode=register&returnTo=%2Fapp&utm_source=github&utm_medium=repository&utm_campaign=mcp_quickstart
-- Test Cline and check a key before generation: [English](examples/cline/README.md) / [Chinese](examples/cline/README.zh-CN.md) / [install settings](llms-install.md)
-- Run a first OpenAI SDK request: [Python and Node.js quickstart](examples/openai-sdk-migration/README.md)
-- Try the API in Postman: [importable first-request collection](examples/postman/README.md)
+- Test Cline and check a key before generation: [English](https://github.com/36412749-collab/routara-mcp/blob/main/examples/cline/README.md) / [Chinese](https://github.com/36412749-collab/routara-mcp/blob/main/examples/cline/README.zh-CN.md) / [install settings](https://github.com/36412749-collab/routara-mcp/blob/main/llms-install.md)
+- Run a first OpenAI SDK request: [Python and Node.js quickstart](https://github.com/36412749-collab/routara-mcp/blob/main/examples/openai-sdk-migration/README.md)
+- Try the API in Postman: [importable first-request collection](https://github.com/36412749-collab/routara-mcp/blob/main/examples/postman/README.md)
 
 Practical walkthroughs: [Python SDK](https://routara.ai/guides/openai-python?utm_source=github&utm_medium=repository&utm_campaign=developer_guides) · [Node.js SDK](https://routara.ai/guides/openai-node?utm_source=github&utm_medium=repository&utm_campaign=developer_guides) · [Cursor MCP](https://routara.ai/guides/mcp-cursor?utm_source=github&utm_medium=repository&utm_campaign=developer_guides) · [Claude Desktop MCP](https://routara.ai/guides/mcp-claude-desktop?utm_source=github&utm_medium=repository&utm_campaign=developer_guides)
 
+## Tool calling and provider failover
+
+Routara is a hosted OpenAI-compatible LLM gateway. This package is the open-source stdio client. A client can ask for a function call, inspect the proposed arguments, execute its own authorized function and continue the conversation. The gateway does not run your function.
+
+For version 1.1.2, pass these arguments to `routara_chat` after configuring your account. This is a billable model request. To validate the setup without spending, use MCP `tools/list` first.
+
+```json
+{
+  "model": "openai-gpt-5-4-mini",
+  "message": "Use weather for Oslo in Celsius.",
+  "tools": [{"type":"function","function":{
+    "name":"weather","parameters":{"type":"object",
+      "properties":{"city":{"type":"string","enum":["Oslo"]},"unit":{"type":"string","enum":["C","F"]}},
+      "required":["city","unit"],"additionalProperties":false}
+  }}],
+  "tool_choice":{"type":"function","function":{"name":"weather"}}
+}
+```
+
+Read `choices[0].message.tool_calls` and check the function name, parsed JSON and business rules before running a tool. One valid answer might propose `{"city":"Oslo","unit":"C"}`. For a follow-up, send the original messages, the assistant message (including its tool calls) and a tool result with its matching `tool_call_id` in a second request. A valid call is not proof that the provider changed. Compare [the gateway's same-model failover rules](https://routara.ai/docs/provider-failover) with the [reproducible tool-call checks](https://github.com/36412749-collab/routara-openai-failover/tree/main/tool-failover/paired-check).
+
 ## Compare gateway behavior
 
-Start with [an offline cost worksheet](examples/gateway-check/README.md) or [open it in Google Colab](https://colab.research.google.com/github/36412749-collab/routara-mcp/blob/main/examples/gateway-check/gateway-check.ipynb). Compare cost per accepted answer and test a sample client policy for 429, 503, bad credentials and empty text. The worksheet needs no API key or network access.
+Start with [an offline cost worksheet](https://github.com/36412749-collab/routara-mcp/blob/main/examples/gateway-check/README.md) or [open it in Google Colab](https://colab.research.google.com/github/36412749-collab/routara-mcp/blob/main/examples/gateway-check/gateway-check.ipynb). Compare cost per accepted answer and test a sample client policy for 429, 503, bad credentials and empty text. The worksheet needs no API key or network access.
 
 [Compare Routara, OpenRouter, LiteLLM and Portkey](https://routara.ai/guides/compare-llm-gateways?utm_source=github&utm_medium=repository&utm_campaign=gateway_check) before choosing a fallback policy.
 
@@ -57,8 +78,8 @@ Or install the one-click `routara-mcp.mcpb` bundle from the latest GitHub releas
 
 | Tool | Description |
 |---|---|
-| `routara_list_models` | List model IDs (npm 1.0.2 returns up to 200, with a `truncated` flag) |
-| `routara_chat` | Send a chat request (npm 1.0.2 accepts a single `message`) |
+| `routara_list_models` | Filter model IDs with `query`, `limit` and `offset` |
+| `routara_chat` | Use `message` or `messages`, with optional `tools` and `tool_choice` |
 | `routara_generate_image` | Text-to-image and reference-image generation |
 | `routara_generate_video` | Text-to-video and image-to-video submission |
 | `routara_get_video_status` | Poll an asynchronous video task |
@@ -72,7 +93,7 @@ Or install the one-click `routara-mcp.mcpb` bundle from the latest GitHub releas
       "command": "npx",
       "args": ["-y", "routara-mcp"],
       "env": {
-        "ROUTARA_API_KEY": "sk-or-v1-YOUR_KEY_HERE"
+        "ROUTARA_API_KEY": "YOUR_ROUTARA_API_KEY"
       }
     }
   }
@@ -88,7 +109,7 @@ args = ["-y", "routara-mcp"]
 enabled = true
 
 [mcp_servers.routara.env]
-ROUTARA_API_KEY = "sk-or-v1-YOUR_KEY_HERE"
+ROUTARA_API_KEY = "YOUR_ROUTARA_API_KEY"
 ```
 
 After adding the config, restart your MCP client and ask it to list Routara models. Then ask it to use `routara_chat` with a model available to your account. The MCP connection exposes tools; it does not replace the host application's own model subscription or billing.
@@ -103,10 +124,10 @@ After adding the config, restart your MCP client and ask it to list Routara mode
 
 The process can start and complete the MCP handshake without an API key. A key is resolved only when a Routara tool is invoked, which lets directories validate the server safely.
 
-## Reliability and compatibility on the development branch
+## Reliability and compatibility in 1.1.2
 
 - Requests time out instead of hanging indefinitely.
-- Transient network errors, HTTP 429, and HTTP 5xx responses are retried with bounded backoff.
+- Safe GET requests use bounded retries for transient failures. The client sends a generation POST once. If you lose the response, check usage and application state before issuing another request.
 - API errors include the upstream request ID and retry delay when available.
 - `routara_chat` returns the complete OpenAI-compatible response, preserving reasoning content and tool calls.
 - Media parameters are forwarded only when explicitly supplied; model-specific support varies.

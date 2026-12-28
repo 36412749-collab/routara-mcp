@@ -12,7 +12,7 @@ export type RoutaraClientOptions = {
 
 export type ChatMessage = {
   role: 'system' | 'developer' | 'user' | 'assistant' | 'tool';
-  content: string | Array<Record<string, unknown>>;
+  content: string | Array<Record<string, unknown>> | null;
   name?: string;
   tool_call_id?: string;
   tool_calls?: Array<Record<string, unknown>>;
@@ -69,7 +69,10 @@ export class RoutaraClient {
   private async request<T>(method: string, path: string, body?: unknown): Promise<T> {
     let lastError: unknown;
 
-    for (let attempt = 0; attempt <= this.maxRetries; attempt += 1) {
+    // The server may already have accepted a generation before a disconnect.
+    // Only retry safe reads. A gateway route switch is internal to one POST.
+    const retries = method === 'GET' ? this.maxRetries : 0;
+    for (let attempt = 0; attempt <= retries; attempt += 1) {
       const controller = new AbortController();
       const timeout = setTimeout(() => controller.abort(), this.timeoutMs);
 
@@ -109,7 +112,7 @@ export class RoutaraClient {
             requestId,
             retryMs === undefined ? undefined : retryMs / 1_000,
           );
-          if (attempt < this.maxRetries && isRetryableStatus(res.status)) {
+          if (attempt < retries && isRetryableStatus(res.status)) {
             await wait(Math.min(retryMs ?? 500 * 2 ** attempt, MAX_RETRY_DELAY_MS));
             continue;
           }
@@ -120,7 +123,7 @@ export class RoutaraClient {
       } catch (error) {
         lastError = error;
         if (error instanceof RoutaraApiError) throw error;
-        if (attempt < this.maxRetries) {
+        if (attempt < retries) {
           await wait(Math.min(500 * 2 ** attempt, MAX_RETRY_DELAY_MS));
           continue;
         }

@@ -136,3 +136,33 @@ test('RoutaraClient reports timeout as structured API error', async () => {
         await once(server, 'close');
     }
 });
+test('one POST for a tool call, including after 503 or a lost response', async () => {
+    for (const failure of [true, false]) {
+        let attempts = 0;
+        const server = createServer((req, res) => {
+            attempts += 1;
+            req.resume();
+            if (failure) {
+                res.writeHead(503, { 'content-type': 'application/json' });
+                res.end(JSON.stringify({ error: { code: 'no_usable_response' } }));
+            }
+            else {
+                req.socket.destroy();
+            }
+        });
+        server.listen(0, '127.0.0.1');
+        await once(server, 'listening');
+        try {
+            const addr = server.address();
+            assert.ok(addr && typeof addr === 'object');
+            const c = new RoutaraClient({ baseUrl: 'http://127.0.0.1:' + addr.port, apiKey: 'fixture' });
+            await assert.rejects(() => c.chat({ model: 'demo', messages: [{ role: 'user', content: 'Oslo' }],
+                tools: [{ type: 'function', function: { name: 'lookup', parameters: { type: 'object', properties: {} } } }] }), (err) => err instanceof RoutaraApiError && err.status === (failure ? 503 : 0));
+            assert.equal(attempts, 1);
+        }
+        finally {
+            server.close();
+            await once(server, 'close');
+        }
+    }
+});

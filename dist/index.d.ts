@@ -7,13 +7,7 @@ export type RoutaraMcpServerOptions = {
 export declare const configSchema: z.ZodObject<{
     apiKey: z.ZodOptional<z.ZodString>;
     baseUrl: z.ZodOptional<z.ZodString>;
-}, "strip", z.ZodTypeAny, {
-    apiKey?: string | undefined;
-    baseUrl?: string | undefined;
-}, {
-    apiKey?: string | undefined;
-    baseUrl?: string | undefined;
-}>;
+}, z.core.$strip>;
 export declare function createRoutaraMcpServer(options?: RoutaraMcpServerOptions): McpServer;
 /** Smithery hosted-module entrypoint. */
 export declare function createServer({ config, }?: {

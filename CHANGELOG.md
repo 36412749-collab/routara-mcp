@@ -1,6 +1,11 @@
 # Changelog
 
-## 1.1.2 - 2026-10-04
+## 1.1.2 - 2026-12-28
+
+- Upgrade Zod to 4.6.7 and use explicit string keys for JSON arguments.
+- Accept null assistant content when returning a function call with its tool result.
+- Limit automatic retries to reads so a connection failure cannot silently replay a generation POST.
+- Add a concrete function tool example and separate client retry behavior from server-side routing.
 
 - Prepared npm and MCP Registry publishing with a tested standalone CLI entry point.
 - Made the MCPB and Docker entry points match the npm executable.
